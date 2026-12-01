@@ -1,13 +1,25 @@
 let input= document.querySelector(".input-box input");
 let btn = document.querySelector(".input-box button")
 let tasks = document.querySelector(".task-list");
-let li=document.querySelectorAll("li")
+let ul=document.querySelector("ul");
+let lis = document.querySelectorAll("li");
+
 btn.addEventListener("click",(e)=>{
 let task= input.value;
 addNewTask(task);
+input.value="";
 
 })
 
+ul.addEventListener("click",(e)=>{
+
+let delEle=e.target.parentElement;
+
+let eleName = delEle.localName;
+console.log(eleName);
+if(eleName=="li"){ delEle.remove();}
+
+})
 
 
 function addNewTask(task){
@@ -20,4 +32,7 @@ button.setAttribute("class", "delete");
 button.textContent = "delete";
 li.append(button);
 tasks.append(li);  
+
+
+
 }
